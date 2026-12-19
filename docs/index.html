@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations performance dashboard</title>
+<meta name="description" content="Interactive dashboard of revenue, profit and delivery performance for a fictional manufacturer. Built with SQL, Python and JavaScript on synthetic data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a2540'/%3E%3Cpath d='M3 12V8h2v4zm4 0V5h2v7zm4 0V3h2v9z' fill='%238fd3ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="product">Operations performance</p>
+    <h1 id="headline" aria-live="polite">Loading the latest figures</h1>
+    <p id="compare" class="compare"></p>
+    <dl id="kpis" class="kpis"></dl>
+  </div>
+</header>
+
+<form id="filters" class="filters" aria-label="Filters">
+  <div class="wrap">
+    <label>Period
+      <select id="months">
+        <option value="3">Last 3 months</option>
+        <option value="6" selected>Last 6 months</option>
+        <option value="12">Last 12 months</option>
+      </select>
+    </label>
+    <label>Plant <select id="plant"><option value="">All plants</option></select></label>
+    <label>Product line <select id="product_line"><option value="">All product lines</option></select></label>
+    <label>Region <select id="region"><option value="">All regions</option></select></label>
+    <button type="reset" id="reset">Reset</button>
+  </div>
+</form>
+
+<main class="wrap">
+  <section aria-labelledby="attention-title">
+    <h2 id="attention-title">Needs attention</h2>
+    <ul id="attention" class="attention"></ul>
+  </section>
+
+  <div class="pair">
+    <section aria-labelledby="drivers-title">
+      <h2 id="drivers-title">What changed profit</h2>
+      <p class="note">Compared with the same months last year</p>
+      <div id="drivers" class="bars"></div>
+    </section>
+    <section aria-labelledby="revenue-title">
+      <h2 id="revenue-title">Monthly revenue</h2>
+      <p class="legend"><span class="key now"></span>This period <span class="key then"></span>Same months last year</p>
+      <div id="revenue" class="chart"></div>
+      <details><summary>View as table</summary><div class="scroll" id="revenue-table"></div></details>
+    </section>
+  </div>
+
+  <section aria-labelledby="otif-title">
+    <h2 id="otif-title">Orders delivered on time and in full</h2>
+    <p class="note">Each plant over all 24 months. The dashed line is the 95% target.</p>
+    <div id="otif" class="panels"></div>
+    <details><summary>View as table</summary><div class="scroll" id="otif-table"></div></details>
+  </section>
+
+  <section aria-labelledby="reasons-title">
+    <h2 id="reasons-title">Why orders missed</h2>
+    <p class="note" id="reasons-note"></p>
+    <div id="reasons" class="bars"></div>
+  </section>
+
+  <section aria-labelledby="detail-title">
+    <div class="title-row">
+      <h2 id="detail-title">Plant and product line detail</h2>
+      <button type="button" id="download">Download CSV</button>
+    </div>
+    <p class="note">Select a column heading to sort</p>
+    <div class="scroll"><table id="detail"></table></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>All data is synthetic and describes a fictional manufacturer. Built by Gopi Chand Reddy with SQL, Python and JavaScript.
+  <a href="https://github.com/gopichand-reddy/operations-performance-dashboard">View the code on GitHub</a></p>
+  <details>
+    <summary>How the figures are defined</summary>
+    <ul>
+      <li><strong>Profit</strong> is revenue less material, conversion and freight cost. Overheads are not included.</li>
+      <li><strong>On time and in full</strong> is the share of orders delivered by the promised date with the full quantity.</li>
+      <li><strong>Volume and mix</strong> is the profit effect of selling more, less, or a different mix of plants and product lines, at last year's unit profit.</li>
+      <li><strong>Price and cost effects</strong> are the change per unit multiplied by this period's units.</li>
+    </ul>
+  </details>
+</footer>
+<div id="tip" class="tip" role="status" hidden></div>
+<noscript><p class="wrap">This dashboard needs JavaScript to draw its charts.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
